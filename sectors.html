@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sectors | Bynergex Consulting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        orange: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #475569;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .global-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -50;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(249, 115, 22, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.05), transparent 25%);
+            background-color: #f8fafc;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .sector-card {
+            background-color: #ffffff;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sector-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: #fed7aa;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-orange-100 selection:text-orange-900">
+    <div class="global-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-9 h-9 bg-orange-500 rounded flex items-center justify-center text-white font-extrabold shadow-lg shadow-orange-500/20 transition-transform group-hover:scale-105">
+                    B
+                </div>
+                <span class="text-xl font-extrabold tracking-tight text-slate-900 font-display">Bynergex <span
+                        class="text-orange-600 text-sm font-semibold font-sans ml-1">Consulting</span></span>
+            </a>
+
+            <div class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600">
+                <a href="index.html" class="hover:text-orange-600 transition-colors duration-300">Home</a>
+                <a href="services.html" class="hover:text-orange-600 transition-colors duration-300">Services</a>
+                <a href="sectors.html" class="text-orange-600 border-b-2 border-orange-500 pb-0.5">Sectors</a>
+                <a href="about.html" class="hover:text-orange-600 transition-colors duration-300">About Us</a>
+                <a href="contact.html" class="hover:text-orange-600 transition-colors duration-300">Contact</a>
+            </div>
+
+            <div class="hidden md:flex">
+                <a href="contact.html"
+                    class="px-6 py-2.5 bg-orange-500 text-white text-sm font-bold rounded-lg hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-500/30 transition-all duration-300 font-display transform hover:-translate-y-0.5">
+                    Get a Quote
+                </a>
+            </div>
+
+            <button class="md:hidden text-slate-900 focus:outline-none"
+                onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white/95 backdrop-blur-xl border-t border-slate-100 p-6 space-y-4 shadow-xl">
+            <a href="index.html" class="block text-slate-700 font-semibold hover:text-orange-600">Home</a>
+            <a href="services.html" class="block text-slate-700 font-semibold hover:text-orange-600">Services</a>
+            <a href="sectors.html" class="block text-orange-600 font-bold">Sectors</a>
+            <a href="about.html" class="block text-slate-700 font-semibold hover:text-orange-600">About</a>
+            <a href="contact.html" class="block text-slate-700 font-semibold hover:text-orange-600">Contact</a>
+            <a href="contact.html"
+                class="block w-full text-center px-4 py-3 bg-orange-500 text-white font-bold rounded-lg font-display shadow-lg shadow-orange-500/20">Get
+                a Quote</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="pt-40 pb-24 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1581094794329-cdac82aadb20?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80"
+                class="w-full h-full object-cover opacity-20" alt="Industrial Engineering">
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-slate-50/80 via-slate-50/70 to-slate-50/95 backdrop-blur-[2px]">
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight font-display">
+                Engineered for <br> <span class="text-orange-500">Industry Impact</span>
+            </h1>
+            <p class="text-slate-600 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
+                Tailored engineering compliance and energy optimization solutions for high-demand sectors.
+            </p>
+            <div class="w-24 h-1 bg-slate-900 mx-auto rounded-full opacity-20"></div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 pb-32 flex flex-col gap-16 relative z-10">
+
+        <!-- Industrial -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="sector-card rounded-2xl p-10 md:p-12 order-2 lg:order-1 h-full flex flex-col justify-center">
+                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-2xl mb-6">🏭</div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 font-display">Industrial Manufacturing</h2>
+                <p class="text-slate-600 mb-8 leading-relaxed">
+                    Production uptime is critical. We ensure your renewable energy integration does not introduce
+                    harmonic instability, protecting sensitive manufacturing equipment.
+                </p>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> Power Quality Analysis
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> Carbon Tax Mitigation
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> 12L Assessments
+                    </li>
+                </ul>
+                <a href="contact.html"
+                    class="text-orange-600 font-bold hover:text-orange-700 flex items-center gap-2 group">
+                    Schedule Audit <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </a>
+            </div>
+            <div class="order-1 lg:order-2 h-[400px] lg:h-full rounded-2xl overflow-hidden shadow-2xl relative group">
+                <img src="https://images.unsplash.com/photo-1565514020176-886f343e7488?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors duration-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- Mining -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-1 h-[400px] lg:h-full rounded-2xl overflow-hidden shadow-2xl relative group">
+                <img src="https://images.unsplash.com/photo-1518558997970-4ddd2c31d241?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors duration-500">
+                </div>
+            </div>
+            <div class="sector-card rounded-2xl p-10 md:p-12 order-2 h-full flex flex-col justify-center">
+                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-2xl mb-6">⛏️</div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 font-display">Mining & Resources</h2>
+                <p class="text-slate-600 mb-8 leading-relaxed">
+                    Operating in remote, harsh environments requires robust engineering. We design off-grid and hybrid
+                    systems that guarantee continuity of operations.
+                </p>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> Grid Code Compliance
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> Hybrid System Design
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> Safety Audits (ISO 45001)
+                    </li>
+                </ul>
+                <a href="contact.html"
+                    class="text-orange-600 font-bold hover:text-orange-700 flex items-center gap-2 group">
+                    Discuss Requirements <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Commercial -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="sector-card rounded-2xl p-10 md:p-12 order-2 lg:order-1 h-full flex flex-col justify-center">
+                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-2xl mb-6">🏢</div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 font-display">Commercial Property</h2>
+                <p class="text-slate-600 mb-8 leading-relaxed">
+                    Asset value protection is paramount. We help property funds navigate EPC regulations and implement
+                    virtual wheeling to decarbonize portfolios.
+                </p>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> EPC Rating Certification
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> Virtual Wheeling Integration
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> SSEG Insurance Sign-off
+                    </li>
+                </ul>
+                <a href="contact.html"
+                    class="text-orange-600 font-bold hover:text-orange-700 flex items-center gap-2 group">
+                    Get Certified <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </a>
+            </div>
+            <div class="order-1 lg:order-2 h-[400px] lg:h-full rounded-2xl overflow-hidden shadow-2xl relative group">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors duration-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- Agriculture -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-1 h-[400px] lg:h-full rounded-2xl overflow-hidden shadow-2xl relative group">
+                <img src="https://images.unsplash.com/photo-1625246333195-acc6d2e6302a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors duration-500">
+                </div>
+            </div>
+            <div class="sector-card rounded-2xl p-10 md:p-12 order-2 h-full flex flex-col justify-center">
+                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-2xl mb-6">🌾</div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 font-display">Agriculture</h2>
+                <p class="text-slate-600 mb-8 leading-relaxed">
+                    Energy measurement is key to 12L incentives in the agri-sector. We provide the M&V engineering to
+                    maximize your tax deductions.
+                </p>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> 12L Tax Incentives
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> Pump Efficiency Studies
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-700 font-medium">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> Solar Grid Integration
+                    </li>
+                </ul>
+                <a href="contact.html"
+                    class="text-orange-600 font-bold hover:text-orange-700 flex items-center gap-2 group">
+                    Maximize Savings <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-900 py-16 text-sm text-slate-500">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1">
+                <a href="index.html" class="flex items-center gap-2 mb-6">
+                    <div class="w-6 h-6 bg-orange-600 rounded-sm flex items-center justify-center text-white font-bold">
+                        B</div>
+                    <span class="font-bold text-white tracking-tight uppercase">Bynergex</span>
+                </a>
+                <p class="leading-relaxed mb-6 text-slate-400">
+                    ECSA-registered engineering consultancy. Objective compliance and safety solutions.
+                </p>
+                <div class="text-xs text-slate-600">
+                    &copy; 2026 Bynergex Consulting (Pty) Ltd.
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-6">Quick Links</h4>
+                <ul class="space-y-3">
+                    <li><a href="services.html" class="hover:text-orange-500 transition-colors">Services</a></li>
+                    <li><a href="sectors.html" class="hover:text-orange-500 transition-colors">Sectors</a></li>
+                    <li><a href="about.html" class="hover:text-orange-500 transition-colors">About</a></li>
+                    <li><a href="contact.html" class="hover:text-orange-500 transition-colors">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-6">Sectors</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Industrial</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Mining</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Commercial</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Agriculture</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-6">Contact</h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <span class="text-orange-600">📍</span>
+                        <span class="text-slate-400">Cape Town, South Africa</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="text-orange-600">✉</span>
+                        <a href="mailto:info@bynergex.com" class="text-slate-400 hover:text-white">info@bynergex.com</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bynergex Consulting | Engineering the Energy Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        neutral: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#171717',
+                            950: '#0a0a0a', // Matte Charcoal
+                        },
+                        orange: {
+                            500: '#f97316',
+                            600: '#ea580c', // Ensure this is the Copper/Safety Orange
+                            700: '#c2410c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #1e293b;
+            /* Slate-800 */
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.4));
+            /* Slate-900 gradient */
+        }
+
+        .global-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -50;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(249, 115, 22, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.08), transparent 25%);
+            background-color: #f8fafc;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+    <!-- Global Background -->
+    <div class="global-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-orange-500 rounded-sm flex items-center justify-center text-white font-bold">B
+                </div>
+                <span class="text-xl font-bold tracking-tight text-slate-900 font-display">Bynergex</span>
+            </a>
+
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                <a href="#" class="text-slate-900 hover:text-orange-600">Home</a>
+                <a href="services.html" class="hover:text-orange-600 transition-colors">Services</a>
+                <a href="sectors.html" class="hover:text-orange-600 transition-colors">Sectors</a>
+                <a href="about.html" class="hover:text-orange-600 transition-colors">About</a>
+                <a href="contact.html" class="hover:text-orange-600 transition-colors">Contact</a>
+            </div>
+
+            <!-- CTA -->
+            <div class="hidden md:flex">
+                <a href="#contact"
+                    class="px-6 py-2.5 bg-orange-500 text-white text-sm font-bold rounded hover:bg-orange-600 transition-colors shadow-sm font-display">
+                    Get a Quote
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-slate-900 focus:outline-none"
+                onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 p-4 space-y-4 shadow-lg">
+            <a href="#" class="block text-slate-700 font-medium">Home</a>
+            <a href="#expertise" class="block text-slate-700 font-medium">Services</a>
+            <a href="sectors.html" class="block text-slate-700 font-medium">Sectors</a>
+            <a href="#landscape" class="block text-slate-700 font-medium">Risk Landscape</a>
+            <a href="#contact"
+                class="block w-full text-center px-4 py-2 bg-orange-500 text-white font-bold rounded font-display">Get
+                a Quote</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <header class="relative w-full min-h-screen flex items-center pt-20">
+        <!-- Background -->
+        <div class="hero-video-container absolute inset-0 w-full h-full overflow-hidden z-0">
+            <video autoplay muted loop playsinline class="hero-video w-full h-full object-cover">
+                <source src="./Video/Highaltitude_aerial_drone_202602141825_ycjim.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 hero-overlay bg-black/20"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full grid grid-cols-1 md:grid-cols-2">
+            <div class="text-left">
+                <div class="inline-flex items-center gap-2 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                    <span class="text-green-400 text-xs font-bold tracking-wider uppercase">ECSA-Registered
+                        Professionals</span>
+                </div>
+
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight font-display">
+                    Precision Without <span class="text-orange-500">Conflict</span>
+                </h1>
+
+                <p class="text-slate-200 text-lg md:text-2xl mb-10 max-w-lg leading-relaxed font-light">
+                    Pure electrical engineering consulting. We don't sell installations. We deliver objective
+                    compliance,
+                    safety, and optimization for the 2026 regulatory landscape.
+                </p>
+
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Expertise Section -->
+    <!-- Expertise Section -->
+    <section id="expertise" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-green-600 font-bold text-xs tracking-widest uppercase block mb-2">Our Services</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 font-display">Compliance & Remediation
+                </h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Navigating EPC deadlines, Carbon Tax Phase 2, and Grid
+                    Code enforcement with 26 years of experience.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl group">
+                    <div
+                        class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-6 text-green-600 shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 font-display">SSEG Compliance & Insurance</h3>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed">Forensic audits to restore insurability for
+                        solar assets. We provide the ECSA sign-off that underwriters and NRS 097-2-1 require.</p>
+                    <a href="#"
+                        class="text-orange-500 text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
+                        View Remediation <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="glass-card p-8 rounded-2xl group">
+                    <div
+                        class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-6 text-green-600 shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 font-display">EPC & Carbon Tax</h3>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed">Avoid penalties and asset devaluation. We
+                        engineer solutions to move buildings from G-ratings to compliance and manage Carbon Tax Phase 2
+                        budgets.</p>
+                    <a href="#"
+                        class="text-orange-500 text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Learn more <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="glass-card p-8 rounded-2xl group">
+                    <div
+                        class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-6 text-green-600 shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 font-display">Power Quality & 12L</h3>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed">Maximize Section 12L tax incentives and
+                        prevent downtime in mining and manufacturing through harmonic analysis and production assurance.
+                    </p>
+                    <a href="#"
+                        class="text-orange-500 text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Learn more <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectors of Impact -->
+    <section id="sectors" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 font-display">Sectors of Impact</h2>
+                    <p class="text-slate-500 mt-2">Specialized electrical engineering interventions for high-stakes
+                        environments.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="relative h-[450px] rounded-xl overflow-hidden group cursor-pointer shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/40 to-transparent flex flex-col justify-end p-8 backdrop-blur-[1px] group-hover:backdrop-blur-none transition-all">
+                        <span
+                            class="bg-orange-500/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded w-fit mb-3">Commercial
+                            Real Estate</span>
+                        <h3 class="text-2xl font-bold text-white mb-2 font-display">Property Portfolios</h3>
+                        <p class="text-slate-300 text-sm mb-4 line-clamp-3">We protect asset value by ensuring EPC
+                            compliance before deadlines expire. Our audits facilitate green financing and prevent
+                            occupancy certification risks for office parks and retail centers.</p>
+                        <span class="text-white text-sm font-bold flex items-center gap-2">View Commercial Services <svg
+                                class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg></span>
+                    </div>
+                </div>
+
+                <div class="relative h-[450px] rounded-xl overflow-hidden group cursor-pointer shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1565514020176-886f343e7488?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/40 to-transparent flex flex-col justify-end p-8 backdrop-blur-[1px] group-hover:backdrop-blur-none transition-all">
+                        <span
+                            class="bg-green-600/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded w-fit mb-3">Heavy
+                            Industry</span>
+                        <h3 class="text-2xl font-bold text-white mb-2 font-display">Manufacturing Plants</h3>
+                        <p class="text-slate-300 text-sm mb-4 line-clamp-3">Mitigating Carbon Tax Phase 2 liability
+                            through precise energy flow analysis. We optimize maximum demand parameters to reduce
+                            overheads without disrupting production schedules.</p>
+                        <span class="text-white text-sm font-bold flex items-center gap-2">View Industrial Services <svg
+                                class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg></span>
+                    </div>
+                </div>
+
+                <div class="relative h-[450px] rounded-xl overflow-hidden group cursor-pointer shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/40 to-transparent flex flex-col justify-end p-8 backdrop-blur-[1px] group-hover:backdrop-blur-none transition-all">
+                        <span
+                            class="bg-slate-600/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded w-fit mb-3">Asset
+                            Owners</span>
+                        <h3 class="text-2xl font-bold text-white mb-2 font-display">Existing Solar Assets</h3>
+                        <p class="text-slate-300 text-sm mb-4 line-clamp-3">Addressing the "Insurance Gap." We provide
+                            the mandatory ECSA-registered professional sign-off required by underwriters to validate
+                            claims on existing solar installations.</p>
+                        <span class="text-white text-sm font-bold flex items-center gap-2">View Audit Process <svg
+                                class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The 2026 Risk Landscape -->
+    <section id="landscape" class="py-24 relative bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-slate-900 text-center mb-2 font-display">The 2026 Risk Landscape</h2>
+            <p class="text-slate-500 text-center mb-16">The regulatory shift from discretionary to mandatory compliance.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <article
+                    class="group cursor-pointer glass-card rounded-2xl overflow-hidden p-0 h-full flex flex-col border-l-4 border-l-red-500">
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-red-500">Financial Risk</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 font-display">Asset Sterilization</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Insurance underwriters are now repudiating claims on SSEG (Solar) systems that lack sign-off
+                            from an ECSA-registered professional. A non-compliant system is effectively an uninsured
+                            asset.
+                        </p>
+                        <div class="mt-auto pt-6 border-t border-slate-200">
+                            <span class="text-slate-900 text-xs font-bold">Solution:</span>
+                            <span class="text-slate-500 text-xs block mt-1">Retrospective Forensic Audit &
+                                Remediation</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article
+                    class="group cursor-pointer glass-card rounded-2xl overflow-hidden p-0 h-full flex flex-col border-l-4 border-l-orange-500">
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-orange-500">Regulatory</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 font-display">Carbon Tax Phase 2</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Transitional allowances have expired. Heavy energy users now face direct penalties for
+                            exceeding carbon budgets. Passive consumption is now a direct liability on the balance
+                            sheet.
+                        </p>
+                        <div class="mt-auto pt-6 border-t border-slate-200">
+                            <span class="text-slate-900 text-xs font-bold">Solution:</span>
+                            <span class="text-slate-500 text-xs block mt-1">Section 12L Tax Incentives & Load
+                                Shifting</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article
+                    class="group cursor-pointer glass-card rounded-2xl overflow-hidden p-0 h-full flex flex-col border-l-4 border-l-slate-800">
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-2 h-2 rounded-full bg-slate-800"></span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Grid
+                                Stability</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 font-display">Grid Code Enforcement</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Municipalities are cracking down on "noisy" loads. Industrial facilities causing harmonic
+                            distortion face immediate disconnection risks under updated NRS 048 standards.
+                        </p>
+                        <div class="mt-auto pt-6 border-t border-slate-200">
+                            <span class="text-slate-900 text-xs font-bold">Solution:</span>
+                            <span class="text-slate-500 text-xs block mt-1">Power Quality Analysis & Filtering</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section id="contact" class="bg-gradient-to-r from-green-800 to-green-900 py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10">
+        </div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 font-display">Minimal Objection. Maximum
+                Assurance.</h2>
+            <p class="text-green-100 mb-10 text-lg">Don't risk asset sterilization or regulatory penalties. Partner with
+                South Africa's trusted objective engineering consultancy.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                    class="px-8 py-4 bg-orange-500 text-white font-bold rounded hover:bg-orange-600 transition-colors shadow-lg font-display">
+                    Schedule Audit
+                </button>
+                <button
+                    class="px-8 py-4 border border-white text-white font-bold rounded hover:bg-white hover:text-green-900 transition-colors font-display">
+                    Contact Us
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-300 py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-orange-500 rounded-sm flex items-center justify-center text-white font-bold">
+                        B</div>
+                    <span class="text-xl font-bold tracking-tight text-white">Bynergex</span>
+                </a>
+                <p class="text-sm text-slate-400 mb-6">ECSA-Registered electrical engineering consultancy. We provide
+                    objective, unbiased recommendations focused entirely on client interests and compliance.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-slate-400 hover:text-white"><svg class="w-5 h-5" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                        </svg></a>
+                    <a href="#" class="text-slate-400 hover:text-white"><svg class="w-5 h-5" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white uppercase tracking-widest text-xs mb-8">Quick Links</h4>
+                <ul class="space-y-4">
+                    <li><a href="services.html" class="hover:text-orange-500 transition-colors duration-300">Our
+                            Services</a></li>
+                    <li><a href="sectors.html" class="hover:text-orange-500 transition-colors duration-300">Sectors</a>
+                    </li>
+                    <li><a href="about.html" class="hover:text-orange-500 transition-colors duration-300">About Us</a>
+                    </li>
+                    <li><a href="contact.html" class="hover:text-orange-500 transition-colors duration-300">Contact</a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-6">Services</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">SSEG Insurance Remediation</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">EPC Remediation</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Section 12L Facilitation</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Power Quality Analysis</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Carbon Tax Advisory</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-orange-500 mt-0.5" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span>Cape Town, South Africa<br>Serving Gauteng, KZN & Mining Belt</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                            </path>
+                        </svg>
+                        <span>+27 66 252 2655</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                        <span>info@bynergex.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between text-xs text-slate-500">
+            <p>&copy; 2026 Bynergex Consulting. All rights reserved.</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white">Privacy Policy</a>
+                <a href="#" class="hover:text-white">Terms of Service</a>
+                <a href="#" class="hover:text-white">PAIA Manual</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP Animations
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Animation: Stagger Fade Up
+            const timeline = gsap.timeline();
+
+            timeline
+                .from("#navbar", { y: -100, opacity: 0, duration: 1, ease: "power3.out" })
+                .from(".hero-text", {
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    stagger: 0.2,
+                    ease: "power3.out"
+                }, "-=0.5");
+
+            // Scroll Animations for Grid
+            gsap.from("#sectors div.grid > div", {
+                scrollTrigger: {
+                    trigger: "#sectors",
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 100,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+        });
+    </script>
+</body>
+
+</html>
