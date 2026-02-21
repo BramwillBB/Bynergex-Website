@@ -68,7 +68,7 @@
         }
 
         .hero-overlay {
-            background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.4));
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.4));
             /* Slate-900 gradient */
         }
 
@@ -142,9 +142,9 @@
             </div>
 
             <!-- Mobile Menu Button -->
-            <button class="md:hidden text-slate-900 focus:outline-none"
+            <button class="md:hidden text-white focus:outline-none"
                 onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-[24px] w-[24px]" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
@@ -164,32 +164,33 @@
 
     <!-- Hero Section -->
     <!-- Hero Section -->
-    <header class="relative w-full min-h-screen flex items-center pt-20">
+    <header class="relative w-full min-h-screen flex items-center pt-[80px]">
         <!-- Background -->
-        <div class="hero-video-container absolute inset-0 w-full h-full overflow-hidden z-0">
-            <video autoplay muted loop playsinline class="hero-video w-full h-full object-cover">
-                <source src="./Video/Highaltitude_aerial_drone_202602141825_ycjim.mp4" type="video/mp4">
+        <div class="hero-video-container absolute inset-0 w-full h-full overflow-hidden z-0 bg-slate-900">
+            <video autoplay muted loop playsinline class="hero-video w-full h-full object-cover opacity-60">
+                <source src="./Video/Cinematic_aerial_drone_202602151014_odgsk.mp4" type="video/mp4">
             </video>
-            <div class="absolute inset-0 hero-overlay bg-black/20"></div>
+            <div class="absolute inset-0 hero-overlay"></div>
         </div>
 
         <!-- Content -->
-        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full grid grid-cols-1 md:grid-cols-2">
+        <div class="relative z-10 max-w-7xl mx-auto px-[24px] w-full grid grid-cols-1 md:grid-cols-2">
             <div class="text-left">
-                <div class="inline-flex items-center gap-2 mb-6">
-                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
-                    <span class="text-green-400 text-xs font-bold tracking-wider uppercase">ECSA-Registered
+                <div
+                    class="inline-flex items-center gap-[8px] mb-[24px] px-[16px] py-[8px] rounded-full bg-slate-800/80 border border-slate-700 shadow-sm backdrop-blur-sm gsap-fade-up">
+                    <span class="w-[8px] h-[8px] rounded-full bg-orange-500"></span>
+                    <span class="text-slate-200 text-xs font-bold tracking-wider uppercase">ECSA-Registered
                         Professionals</span>
                 </div>
 
-                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight font-display">
-                    Precision Without <span class="text-orange-500">Conflict</span>
+                <h1
+                    class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-[24px] leading-tight font-display tracking-tight gsap-fade-up">
+                    Compliance Shielding & <br /><span class="text-orange-500">Engineering Excellence</span>
                 </h1>
 
-                <p class="text-slate-200 text-lg md:text-2xl mb-10 max-w-lg leading-relaxed font-light">
+                <p class="text-slate-300 text-lg md:text-xl mb-[40px] max-w-xl leading-relaxed font-light gsap-fade-up">
                     Pure electrical engineering consulting. We don't sell installations. We deliver objective
-                    compliance,
-                    safety, and optimization for the 2026 regulatory landscape.
+                    compliance, safety, and optimization for the 2026 regulatory landscape.
                 </p>
 
 
